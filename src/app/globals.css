@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — see Docs/design-system.md.
+  Near-black foundation, off-white text, muted secondary text, one accent.
+  The default Tailwind palette is disabled so only these tokens can be used.
+*/
+@theme {
+  --color-*: initial;
+  --color-background: #0b0b0c;
+  --color-foreground: #f2f1ee;
+  --color-muted: #8f8f8f;
+  --color-line: #232325;
+  --color-accent: #f06b3f;
+
+  /* Layout */
+  --container-content: 80rem;
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 4rem);
+  /* Applied top and bottom of each section, so the gap between sections is 2x. */
+  --spacing-section: clamp(3.5rem, 2rem + 4vw, 6.5rem);
+
+  /* Type scale — oversized on desktop, scales down fluidly on mobile */
+  --text-display: clamp(2.75rem, 1.25rem + 6vw, 6.75rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: clamp(2.25rem, 1.25rem + 4vw, 4.5rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: clamp(1.75rem, 1rem + 2.5vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+}
+
+/*
+  Font slot. The typeface is chosen in the design phase (see src/app/fonts.ts).
+  Until a web font is loaded onto --font-primary, the system stack is used.
+*/
+@theme inline {
+  --font-sans:
+    var(--font-primary, ui-sans-serif), system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /*
+      Motion sets opacity/transform as inline styles. If an animation is
+      skipped, those initial hidden styles must not be left in place.
+    */
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* /work holding screen: no page scroll, hide chrome below the header. */
+body.work-hold {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+body.work-hold footer {
+  display: none;
+}
