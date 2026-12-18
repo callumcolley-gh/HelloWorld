@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { CtaBlock } from "@/components/ui/CtaBlock";
 import { NarrativeSection } from "@/components/ui/NarrativeSection";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -18,16 +16,6 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader eyebrow="About" title={about.title} description={about.intro} />
-
-      {/* Portrait placeholder: replace with a real photo (no stock imagery). */}
-      <Container className="pb-12 md:pb-16">
-        <Reveal>
-          <div
-            aria-hidden="true"
-            className="aspect-[16/7] w-full bg-line md:aspect-[21/7]"
-          />
-        </Reveal>
-      </Container>
 
       <NarrativeSection label="Background" title={about.background.title}>
         {about.background.paragraphs.map((paragraph) => (

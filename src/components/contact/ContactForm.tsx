@@ -15,6 +15,7 @@ import {
   type ContactResponse,
 } from "@/lib/contact-schema";
 import { Field } from "./Field";
+import { Turnstile, type TurnstileHandle } from "./Turnstile";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -24,6 +25,8 @@ export function ContactForm() {
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const startedAt = useRef<number>(0);
 
   // Recorded after mount so it reflects real time on the page, not render time.
@@ -66,6 +69,12 @@ export function ContactForm() {
       return;
     }
 
+    if (process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && !turnstileToken) {
+      setServerMessage("Confirm the check below, then send again.");
+      setStatus("error");
+      return;
+    }
+
     setErrors({});
     setServerMessage(null);
     setStatus("submitting");
@@ -74,6 +83,7 @@ export function ContactForm() {
       ...parsed.data,
       fax: raw.fax ?? "",
       startedAt: startedAt.current,
+      turnstileToken: turnstileToken ?? undefined,
     };
 
     try {
@@ -93,9 +103,11 @@ export function ContactForm() {
         setErrors(result.errors);
         focusFirstError(result.errors);
       }
+      turnstileRef.current?.reset();
       setServerMessage(result.message ?? null);
       setStatus("error");
     } catch {
+      turnstileRef.current?.reset();
       setServerMessage("Couldn't reach the server. Check your connection and try again.");
       setStatus("error");
     }
@@ -202,6 +214,8 @@ export function ContactForm() {
         <label htmlFor="contact-fax">Fax</label>
         <input id="contact-fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+
+      <Turnstile ref={turnstileRef} onToken={setTurnstileToken} />
 
       {status === "error" && serverMessage && (
         <p role="alert" className="text-sm text-accent">

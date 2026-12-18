@@ -1,18 +1,15 @@
 /**
  * About page content. Short and personality-driven, not a CV (Docs/build-plan.md Phase 6).
- *
- * PLACEHOLDERS: anything in [square brackets] is a fact the docs don't provide.
- * Replace with real details before launch.
  */
 export const about = {
   title: "One developer. No layers. Websites that do what they're supposed to.",
   intro:
-    "I'm Callum, an independent web developer based in [Location], UK. I design and build websites and Shopify stores for small businesses that need them to work, not just exist.",
+    "I'm Callum, an independent web developer from Derbyshire, UK. I design and build websites and Shopify stores for small businesses that need them to work, not just exist.",
 
   background: {
     title: "Where this comes from",
     paragraphs: [
-      "I've spent [X] years building for the web, [most of it on e-commerce and Shopify / including time at agencies and in-house teams]. I've seen what happens when a business pays agency prices for a templated site, and what happens when a cheap build falls over the first time it matters.",
+      "I've spent more than ten years building for the web. Most of that has been e-commerce and Shopify, both in-house at e-commerce companies and in an agency, with plenty of work on other platforms too. I've seen what happens when a business pays agency prices for a templated site, and what happens when a cheap build falls over the first time it matters.",
       "This business exists to be the option in between: someone who can design, build and ship the whole thing to a high standard, and who you can actually talk to.",
     ],
   },
@@ -36,4 +33,4 @@ export const about = {
       "Properly. Fast, accessible and easy to maintain are not extras. They're what a website built by someone who understands how websites work should look like.",
     ],
   },
-} as const;
+};

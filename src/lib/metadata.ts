@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 
+/**
+ * Origin used for canonical files such as the sitemap.
+ * Prefers the configured public URL, then the Vercel production host,
+ * so a missing env var does not publish localhost.
+ */
+export function siteOrigin(): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  if (configured && !configured.includes("localhost")) return configured;
+
+  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (production) return `https://${production}`;
+
+  return site.url.replace(/\/$/, "");
+}
+
 /** Site-wide defaults, applied in the root layout. */
 export const baseMetadata: Metadata = {
   metadataBase: new URL(site.url),

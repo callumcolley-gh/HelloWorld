@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
 import { ArrowLink } from "@/components/ui/ArrowLink";
+import mark from "../../../assets/cc-mark.png";
 import { Container } from "./Container";
 import { Wordmark } from "./Wordmark";
 
@@ -37,10 +39,11 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-line">
-        <Container className="py-6 text-sm text-muted">
-          <p>
+        <Container className="flex items-center justify-between gap-6 py-6">
+          <p className="text-sm text-muted">
             &copy; {year} {site.name}. All rights reserved.
           </p>
+          <Image src={mark} alt="" className="h-8 w-auto" />
         </Container>
       </div>
     </footer>

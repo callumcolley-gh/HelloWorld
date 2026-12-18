@@ -1,27 +1,58 @@
+import { Resend } from "resend";
+import { site } from "@/content/site";
 import type { ContactData } from "./contact-schema";
 
 /**
- * Delivers a validated enquiry.
+ * Sends a validated enquiry through Resend.
  *
- * STUB: email delivery is deliberately not wired yet (no domain / sending
- * address exists). This logs server-side and resolves, so the form is fully
- * testable end to end. When Resend is ready:
- *
- *   1. `npm install resend`
- *   2. Set RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL (see .env.example)
- *   3. Replace the body of this function with a `resend.emails.send(...)` call
- *
- * Nothing outside this file needs to change.
+ * Requires RESEND_API_KEY, CONTACT_TO_EMAIL and CONTACT_FROM_EMAIL.
+ * CONTACT_FROM_EMAIL must be on a domain verified in Resend. A bare address
+ * is sent as "Callum Colley <address>".
  */
 export async function sendEnquiry(data: ContactData): Promise<void> {
-  console.info("[contact] New enquiry (email delivery not yet configured)", {
-    name: data.name,
-    email: data.email,
-    company: data.company || undefined,
-    website: data.website || undefined,
-    projectType: data.projectType,
-    budget: data.budget || undefined,
-    timeline: data.timeline || undefined,
-    messageLength: data.message.length,
+  const resend = new Resend(requiredEnv("RESEND_API_KEY"));
+  const { error } = await resend.emails.send({
+    from: fromAddress(requiredEnv("CONTACT_FROM_EMAIL")),
+    to: requiredEnv("CONTACT_TO_EMAIL"),
+    replyTo: data.email,
+    subject: `Enquiry from ${oneLine(data.name)} — ${data.projectType}`,
+    text: enquiryText(data),
   });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
+function requiredEnv(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`Missing ${name}. Add it to .env.local and to the Vercel project.`);
+  }
+  return value;
+}
+
+/** Resend accepts "Name <email@domain>" or a bare address. */
+function fromAddress(raw: string): string {
+  return raw.includes("<") ? raw : `${site.name} <${raw}>`;
+}
+
+function oneLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ").trim();
+}
+
+function enquiryText(data: ContactData): string {
+  const lines = [
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    data.company?.trim() ? `Company: ${data.company.trim()}` : null,
+    data.website?.trim() ? `Website: ${data.website.trim()}` : null,
+    `Project: ${data.projectType}`,
+    data.budget?.trim() ? `Budget: ${data.budget.trim()}` : null,
+    data.timeline?.trim() ? `Timeline: ${data.timeline.trim()}` : null,
+    "",
+    data.message.trim(),
+  ];
+
+  return lines.filter((line) => line !== null).join("\n");
 }

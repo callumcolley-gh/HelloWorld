@@ -67,6 +67,8 @@ export type ContactRequestBody = ContactInput & {
   fax?: string;
   /** Epoch ms when the form mounted. Used to reject instant submissions. */
   startedAt?: number;
+  /** Cloudflare Turnstile token. Checked once on the server, then discarded. */
+  turnstileToken?: string;
 };
 
 export type ContactResponse =

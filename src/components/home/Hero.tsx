@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/Container";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
-import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { site } from "@/content/site";
@@ -39,9 +38,6 @@ export function Hero() {
                 <ArrowIcon />
               </Button>
             </Magnetic>
-            <ArrowLink href="#work" direction="down">
-              {site.cta.secondary.label}
-            </ArrowLink>
           </div>
         </Reveal>
       </Container>
